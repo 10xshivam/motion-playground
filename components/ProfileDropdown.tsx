@@ -51,16 +51,16 @@ function MenuRow({
     <button
       type="button"
       onMouseEnter={onHover}
-      className="relative flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-[15px] font-medium text-neutral-800 cursor-pointer"
+      className="relative flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-[15px] font-medium text-popover-foreground cursor-pointer"
     >
       {hovered && (
         <motion.span
           layoutId="menu-row-hover"
           transition={hoverTransition}
-          className="absolute inset-0 rounded-xl bg-neutral-100"
+          className="absolute inset-0 rounded-xl bg-accent"
         />
       )}
-      <Icon className="relative z-10 size-5 shrink-0 text-neutral-700" stroke={1.75} />
+      <Icon className="relative z-10 size-5 shrink-0 text-muted-foreground" stroke={1.75} />
       <span className="relative z-10 tracking-tight">{item.label}</span>
     </button>
   );
@@ -129,7 +129,7 @@ export function ProfileDropdown({ open }: { open: boolean }) {
           animate="open"
           exit="closed"
           onMouseLeave={() => setHovered(null)}
-          className="w-64 rounded-2xl bg-white p-1.5 shadow-[0_8px_30px_rgba(0,0,0,0.08)] ring-1 ring-black/5"
+          className="w-64 rounded-2xl bg-popover p-1.5 shadow-[0_8px_30px_rgba(0,0,0,0.08)] ring-1 ring-border"
         >
           <LayoutGroup>
             <motion.div variants={menuRowVariant} className="flex flex-col">
@@ -143,7 +143,7 @@ export function ProfileDropdown({ open }: { open: boolean }) {
                 </motion.div>
               ))}
             </motion.div>
-            <div className="mx-2 my-1.5 h-px bg-neutral-200" />
+            <div className="mx-2 my-1.5 h-px bg-border" />
             <motion.div variants={menuRowVariant} className="flex flex-col">
               {footerItems.map((item) => (
                 <motion.div variants={itemVariant} key={item.label}>

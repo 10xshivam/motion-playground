@@ -29,7 +29,6 @@ export function OTPVerification() {
         {
           width: "6rem",
           height: "6rem",
-          backgroundColor: "#d0fae5",
           borderRadius: "9999px",
           padding: "0rem",
         },
@@ -71,13 +70,13 @@ export function OTPVerification() {
   return (
     <div
       ref={scope}
-      className="relative flex h-56 w-96 items-center justify-center overflow-hidden rounded-[2rem] bg-neutral-900 p-7"
+      className={`relative flex h-56 w-full max-w-96 items-center justify-center overflow-hidden rounded-[2rem] border p-4 shadow-sm transition-colors duration-500 sm:p-7 ${isComplete ? "bg-emerald-100 dark:bg-emerald-950" : "bg-card text-card-foreground"}`}
     >
       <div className="otp-content w-full">
         <div className="flex flex-col gap-5">
           <div className="flex flex-col gap-1">
             <h2 className="text-xl font-medium">Verify your account</h2>
-            <p className="text-sm font-medium text-neutral-500">
+            <p className="text-sm font-medium text-muted-foreground">
               Enter the verification code sent to your email.
             </p>
           </div>
@@ -86,20 +85,21 @@ export function OTPVerification() {
             {otp.map((digit, index) => (
               <div
                 key={index}
-                className="flex flex-1 items-center justify-center rounded-2xl bg-neutral-800 p-2"
+                className="flex flex-1 items-center justify-center rounded-2xl bg-muted p-1.5 sm:p-2"
               >
                 <input
                   ref={(element) => {
                     inputRefs.current[index] = element;
                   }}
                   type="text"
+                  aria-label={`Digit ${index + 1}`}
                   inputMode="numeric"
                   autoComplete="one-time-code"
                   maxLength={1}
                   value={digit}
                   onChange={(event) => handleChange(index, event)}
                   onKeyDown={(event) => handleKeyDown(index, event)}
-                  className="h-20 w-full min-w-0 rounded-xl bg-neutral-700/50 text-center text-3xl font-bold text-neutral-300 placeholder:text-neutral-500 focus:outline-none"
+                  className="h-20 w-full min-w-0 rounded-xl bg-background dark:bg-neutral-700 text-center text-3xl font-bold text-foreground placeholder:text-muted-foreground focus:outline-2 focus:outline-foreground"
                   placeholder="0"
                 />
               </div>
@@ -111,7 +111,7 @@ export function OTPVerification() {
       <Check
         size={56}
         strokeWidth={3.5}
-        className="check-icon pointer-events-none absolute scale-75 text-emerald-500 opacity-0"
+        className="check-icon pointer-events-none absolute scale-75 text-emerald-700 dark:text-emerald-400 opacity-0"
       />
     </div>
   );

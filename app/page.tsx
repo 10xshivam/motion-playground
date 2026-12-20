@@ -23,20 +23,20 @@ export const metadata = {
 
 export default function Home() {
   return (
-    <div className="font-heading flex min-h-screen flex-col items-center justify-center gap-8">
-      <h1 className="text-5xl">Motion Playground</h1>
-      <div className="h-[60vh] w-96 bg-neutral-900  p-5 rounded-xl">
+    <main className="font-heading flex min-h-svh flex-col items-center justify-center gap-8 px-4 py-20">
+      <h1 className="text-center text-3xl font-medium tracking-tight sm:text-5xl">Motion Playground</h1>
+      <nav aria-label="Component demos" className="w-full max-w-sm rounded-2xl border bg-card p-2 text-card-foreground shadow-sm">
         {links.map((item) => (
           <Link
             key={item.href}
             href={item.href}
-            className="flex items-center gap-2 text-lg text-neutral-500 hover:text-neutral-100 transition-colors duration-300"
+            className="group flex min-h-11 items-center justify-between rounded-lg px-4 transition-colors hover:bg-muted focus-visible:bg-muted"
           >
-            <ChevronRight size={15} />
             {item.label}
+            <ChevronRight aria-hidden="true" size={16} className="text-muted-foreground group-hover:text-foreground motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5" />
           </Link>
         ))}
-      </div>
-    </div>
+      </nav>
+    </main>
   );
 }

@@ -58,13 +58,13 @@ function ParallaxRow({ item, index }: { item: ParallaxItem; index: number }) {
         }}
         className="flex flex-col items-start justify-center"
       >
-        <div className="mb-3.5 flex h-16 w-16 items-center justify-center rounded-xl bg-neutral-800">
-          <item.icon className="size-10 text-white" />
+        <div className="mb-3.5 flex h-16 w-16 items-center justify-center rounded-xl border bg-card shadow-sm">
+          <item.icon className="size-10 text-foreground" />
         </div>
-        <h3 className="font-heading mb-1.5 text-4xl font-medium text-white">
+        <h3 className="font-heading mb-1.5 text-4xl font-medium text-foreground">
           {item.title}
         </h3>
-        <p className="max-w-[85%] leading-snug tracking-tight text-neutral-400">
+        <p className="max-w-[85%] leading-snug tracking-tight text-muted-foreground">
           {item.description}
         </p>
       </motion.div>

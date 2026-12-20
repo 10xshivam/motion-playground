@@ -89,10 +89,12 @@ export function ActionMenu() {
   } satisfies Variants;
 
   return (
-    <div className="flex h-70 w-sm flex-col items-start justify-start gap-3">
+    <div className="flex min-h-74 w-full max-w-sm flex-col items-start justify-start gap-3">
       <button
         type="button"
-        className="flex size-12 items-center justify-center rounded-full bg-neutral-900 p-3"
+        aria-label="Actions"
+        aria-expanded={isOpen}
+        className="flex size-12 items-center justify-center cursor-pointer rounded-full border bg-card p-3 text-card-foreground shadow-sm transition-colors hover:bg-accent"
         onClick={() => setIsOpen(!isOpen)}
       >
         <AnimatePresence mode="wait" initial={false}>
@@ -115,7 +117,7 @@ export function ActionMenu() {
       <AnimatePresence initial={false}>
         {isOpen && (
           <motion.div
-            className="flex w-sm flex-col gap-2.5 rounded-2xl bg-neutral-900 p-4"
+            className="flex w-full flex-col gap-2.5 rounded-2xl border bg-popover text-popover-foreground shadow-sm p-4"
             variants={menuVariant}
             initial="closed"
             animate="open"
@@ -124,15 +126,15 @@ export function ActionMenu() {
             {menuItems.map((item, index) => (
               <motion.div
                 key={index}
-                className="flex cursor-default items-start gap-3 rounded-xl bg-neutral-800 p-2 hover:bg-neutral-700/45 transition-colors duration-300"
+                className="flex cursor-default items-start gap-3 rounded-xl bg-muted p-2 hover:bg-accent transition-colors duration-300"
                 variants={itemVariant}
               >
-                <div className="flex size-10 items-center justify-center rounded-lg bg-neutral-700 text-neutral-300">
+                <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-card text-foreground shadow-xs dark:bg-neutral-700">
                   <item.icon className="h-6 w-6" />
                 </div>
-                <div className="flex flex-col gap-2">
+                <div className="flex flex-col">
                   <h3 className="font-medium">{item.title}</h3>
-                  <p className="text-sm leading-0 text-neutral-500">
+                  <p className="text-xs text-muted-foreground">
                     {item.description}
                   </p>
                 </div>

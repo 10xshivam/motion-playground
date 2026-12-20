@@ -12,13 +12,13 @@ export function ClerkIcon({ size = "18px", ...props }: ClerkIconProps) {
       height={size}
       {...props}
     >
-      <ellipse cx="9" cy="9" fill="#fff" rx="2.812" ry="2.813"></ellipse>
+      <ellipse cx="9" cy="9" fill="currentColor" rx="2.812" ry="2.813"></ellipse>
       <path
-        fill="#fff"
+        fill="currentColor"
         d="M14.067 15.659c.24.24.216.635-.066.824A8.957 8.957 0 0 1 9 18a8.957 8.957 0 0 1-5.002-1.517.533.533 0 0 1-.066-.824l2.055-2.055a.608.608 0 0 1 .708-.096A5.04 5.04 0 0 0 9 14.062c.83 0 1.614-.2 2.305-.554a.608.608 0 0 1 .708.096l2.055 2.055Z"
       ></path>
       <path
-        fill="#fff"
+        fill="currentColor"
         d="M14.002 1.517a.533.533 0 0 1 .066.824l-2.055 2.055a.608.608 0 0 1-.708.096 5.062 5.062 0 0 0-6.814 6.814c.12.233.09.521-.095.707l-2.055 2.055a.534.534 0 0 1-.824-.066A9 9 0 0 1 14.002 1.517Z"
         opacity=".5"
       ></path>
@@ -43,7 +43,7 @@ export function RadioWaveIcon() {
   return (
     <svg viewBox="0 0 36 36" fill="none" aria-hidden="true" className="size-9">
       <path
-        className="stroke-neutral-600"
+        className="stroke-neutral-600 dark:stroke-neutral-400"
         strokeLinecap="square"
         strokeLinejoin="round"
         strokeWidth="4"
@@ -58,7 +58,7 @@ export function RadioWaveIcon() {
         style={{ transform: "rotate(90deg)", transformOrigin: "18px 18px" }}
       ></path>
       <path
-        className="stroke-neutral-400"
+        className="stroke-neutral-400 dark:stroke-neutral-200"
         strokeLinecap="square"
         strokeLinejoin="round"
         strokeWidth="4"
@@ -75,7 +75,7 @@ export function ClerkLogoIcon() {
       viewBox="0 0 43 12"
       fill="none"
       aria-hidden="true"
-      className="h-3 fill-neutral-600"
+      className="h-3 fill-current"
     >
       <circle cx="6.834" cy="6" r="1.875" fill="currentColor"></circle>
       <path

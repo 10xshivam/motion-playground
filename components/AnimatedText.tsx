@@ -25,10 +25,11 @@ export function AnimatedText() {
   };
 
   return (
-    <div ref={scope} className="flex flex-col  gap-10">
+    <div ref={scope} className="flex flex-col gap-10 px-5 py-20">
       <button
         onClick={handleClick}
-        className="flex size-14 items-center justify-center border border-neutral-800 text-neutral-500 transition-all duration-300 hover:text-yellow-500 active:scale-95"
+        aria-label="Reveal text"
+        className="flex size-14 items-center justify-center cursor-pointer border border-input bg-card text-muted-foreground transition-all duration-300 hover:text-yellow-700 dark:hover:text-yellow-400 active:scale-95"
       >
         <IconSparkles2Filled className="size-8" />
       </button>
@@ -41,7 +42,7 @@ export function AnimatedText() {
               opacity: 0,
             }}
             key={index}
-            className="text-4xl tracking-wide text-neutral-300"
+            className="text-3xl tracking-wide text-foreground sm:text-4xl"
           >
             {word}
           </motion.span>

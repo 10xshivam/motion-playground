@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <div className="flex min-h-screen w-full justify-center bg-neutral-900">
+    <div className="flex min-h-screen w-full justify-center px-5">
       <NatureGallery />
     </div>
   );

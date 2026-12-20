@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <div className="flex h-screen w-full items-center justify-center">
+    <div className="flex min-h-screen w-full items-center justify-center bg-muted px-4 py-20 dark:bg-neutral-800">
       <ActionMenu />
     </div>
   );

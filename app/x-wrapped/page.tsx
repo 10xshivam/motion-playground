@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 export default function XWrapped() {
   return (
-    <div className="flex min-h-screen items-center bg-zinc-50 dark:bg-black flex-col gap-7 pt-40 font-heading">
+    <div className="flex min-h-screen items-center px-4 flex-col gap-7 pt-24 pb-12 sm:pt-40 font-heading">
       <XWrappedCard />
     </div>
   );

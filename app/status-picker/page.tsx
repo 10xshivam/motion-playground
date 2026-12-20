@@ -45,7 +45,7 @@ export default function StatusPicker() {
     : { type: "spring" as const, stiffness: 460, damping: 28, mass: 0.7 };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-neutral-200">
+    <div className="flex min-h-screen items-center justify-center bg-muted dark:bg-background">
       <div className="relative w-fit rounded-full">
         <Image
           src="/pfp1.png"
@@ -58,7 +58,7 @@ export default function StatusPicker() {
           initial={false}
           animate={{ width: isExpanded ? 112 : 28, height: isExpanded ? 40 : 28 }}
           transition={spring}
-          className="absolute top-0 left-[calc(100%-2rem)] border border-neutral-500/40 text-white inset-shadow-xs inset-shadow-neutral-100 flex  items-center justify-center"
+          className="absolute top-0 left-[calc(100%-2rem)] border border-input bg-card text-white shadow-sm flex  items-center justify-center"
           style={{ borderRadius: 999 }}
           onMouseLeave={() => setHoveredStatus(null)}
         >
@@ -101,7 +101,7 @@ export default function StatusPicker() {
                   setSelectedStatus(id);
                   setIsExpanded(false);
                 }}
-                className={`absolute top-1 left-1 flex cursor-pointer items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-700 disabled:pointer-events-none ${className} ${isExpanded ? `border inset-shadow-2xs ${expandedClassName}` : "border-0 inset-shadow-none"}`}
+                className={`absolute top-1 left-1 flex cursor-pointer items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground disabled:pointer-events-none ${className} ${isExpanded ? `border inset-shadow-2xs ${expandedClassName}` : "border-0 inset-shadow-none"}`}
                 style={{ borderRadius: 999, zIndex: isSelected ? 1 : 0 }}
               >
                 <AnimatePresence initial={false}>
@@ -129,7 +129,7 @@ export default function StatusPicker() {
                 animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                 exit={{ opacity: 0, y: -3, filter: "blur(4px)" }}
                 transition={{ duration: reduceMotion ? 0 : 0.14 }}
-                className="pointer-events-none absolute bottom-full mb-2 -translate-x-1/2 rounded-full bg-white px-2.5 py-1 text-xs whitespace-nowrap text-neutral-800"
+                className="pointer-events-none absolute bottom-full mb-2 -translate-x-1/2 rounded-full border bg-popover px-2.5 py-1 text-xs whitespace-nowrap text-popover-foreground shadow-sm"
                 style={{
                   left: statuses.findIndex((status) => status.id === hoveredStatus) * 36 + 19,
                 }}

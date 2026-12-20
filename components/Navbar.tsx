@@ -21,20 +21,20 @@ export function Navbar() {
   } as const;
 
   return (
-    <div className="h-12 flex items-center px-3">
+    <div className="flex items-center px-1 sm:px-3">
       <LayoutGroup>
-        <ul className="flex gap-4" onMouseLeave={() => setHovered(null)}>
+        <ul className="flex flex-wrap justify-center sm:gap-4" onMouseLeave={() => setHovered(null)}>
           {navItems.map((item) => (
             <motion.li
               key={item.href}
-              className="text-lg relative cursor-default px-2 py-0.5 font-heading text-neutral-500 transition-colors duration-300 hover:text-neutral-100"
+              className="relative cursor-default px-1 py-0.5 font-heading text-xs text-muted-foreground transition-colors duration-300 hover:text-foreground min-[370px]:text-sm sm:px-2 sm:text-lg"
               onMouseEnter={() => setHovered(item.href)}
             >
               {item.href === hovered && (
                 <motion.div
                   layoutId="navbar-hover"
                   transition={sharedTransition}
-                  className="absolute inset-0 border border-dashed border-neutral-600 bg-neutral-700/10"
+                  className="absolute inset-0 border border-dashed border-ring bg-muted"
                 />
               )}
               <span className="relative z-10">{item.label}</span>

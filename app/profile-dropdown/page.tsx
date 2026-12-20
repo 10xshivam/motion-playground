@@ -8,7 +8,7 @@ export default function Page() {
   const [open, setOpen] = useState(true);
 
   return (
-    <div className="flex min-h-screen items-start justify-center bg-neutral-100 pt-36">
+    <div className="flex min-h-screen items-start justify-center pt-36">
       <div className="flex flex-col items-end gap-3 w-[260px]">
         <button
           type="button"

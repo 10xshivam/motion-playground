@@ -33,30 +33,30 @@ export function GlassNavbar() {
   const [hovered, setHovered] = useState<string | null>(null);
 
   return (
-    <nav className="flex items-center gap-1 rounded-full p-1.5 text-neutral-900 inset-shadow-sm inset-shadow-neutral-200 border border-neutral-500/40">
+    <nav className="flex flex-wrap items-center justify-between gap-1 rounded-3xl border border-input bg-card/60 p-1.5 text-foreground shadow-sm inset-shadow-sm inset-shadow-foreground/10 backdrop-blur-md max-sm:max-w-sm sm:flex-nowrap sm:rounded-full">
       <div className="flex items-center gap-1 pr-3 pl-2">
         <BrandMark />
         <span className="text-[15px] font-medium tracking-tight">Northline</span>
       </div>
 
-      <span className="h-4 w-px bg-black/15" />
+      <span className="h-4 w-px hidden bg-foreground/15 sm:block" />
 
       <LayoutGroup>
         <ul
-          className="flex items-center px-1"
+          className="flex items-center justify-around px-1 max-sm:order-last max-sm:w-full"
           onMouseLeave={() => setHovered(null)}
         >
           {links.map((label) => (
             <li key={label} onMouseEnter={() => setHovered(label)}>
               <button
                 type="button"
-                className="relative cursor-pointer px-3 py-1 text-sm text-neutral-800"
+                className="relative cursor-pointer rounded-full px-2 py-1 text-sm text-foreground sm:px-3"
               >
                 {hovered === label && (
                   <motion.span
                     layoutId="nav-hover"
                     transition={spring}
-                    className="absolute inset-0 rounded-full bg-neutral-500/10"
+                    className="absolute inset-0 rounded-full bg-foreground/10"
                   />
                 )}
                 <span className="relative tracking-tight">{label}</span>
@@ -68,7 +68,7 @@ export function GlassNavbar() {
 
       <button
         type="button"
-        className="ml-6 cursor-pointer rounded-full bg-neutral-900 px-3 py-1.5 text-xs font-medium text-white tracking-tight"
+        className="ml-6 cursor-pointer rounded-full bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground tracking-tight"
       >
         Get Started
       </button>
